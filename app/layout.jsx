@@ -15,7 +15,13 @@ export const metadata = {
 
 export default function Layout({ children }) {
   const counter = metrikaId
+  const website = {
+    '@context': 'https://schema.org', '@type': 'WebSite',
+    '@id': publicUrl('/') + '#website', name: 'Explore Shoria',
+    url: publicUrl('/'), inLanguage: 'ru-RU', description: metadata.description,
+  }
   return <html lang="ru"><body>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, '\\u003c') }} />
     <header className="site-header"><div className="shell header-inner">
       <Link href="/" className="brand"><span className="brand-icon" aria-hidden="true">▲</span>Explore Shoria</Link>
       <nav className="desktop-nav" aria-label="Основная навигация">

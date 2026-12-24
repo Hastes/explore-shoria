@@ -84,18 +84,26 @@ export default function CatalogPage({ params }) {
   const parent = detailSections[page.section] ?? `/${page.section}/`
   const isAlias = aliases.has(`/${params.parts.join('/')}/`)
   const breadcrumbs = [['/', 'Главная'], [parent, sections[page.section]], ...(location ? [[location.url, location.title]] : [])]
-  const schemaType = { attractions: 'TouristAttraction', places: 'Place', articles: 'Article', accommodation: 'LodgingBusiness', routes: 'TouristTrip' }[page.section]
+  const schemaType = { attractions: 'TouristAttraction', places: 'Place', articles: 'Article', accommodation: 'LodgingBusiness', routes: 'TouristTrip', activities: 'Article' }[page.section]
+  const isArticle = schemaType === 'Article'
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'BreadcrumbList', itemListElement: [...breadcrumbs, [page.url, page.title]].map(([url, name], index) =>
         ({ '@type': 'ListItem', position: index + 1, name, item: publicUrl(url) })) },
-      ...(schemaType && !page.demo ? [{ '@type': schemaType, name: page.title, description: page.description, url: publicUrl(page.url),
+      ...(schemaType && !page.demo ? [{ '@type': schemaType, '@id': publicUrl(page.url) + '#entity',
+        mainEntityOfPage: publicUrl(page.url),
+        name: page.title, description: page.description, url: publicUrl(page.url),
         image: page.cover ? publicUrl(page.cover) : undefined,
-        geo: page.coordinates && page.section !== 'articles' ? { '@type': 'GeoCoordinates', latitude: page.coordinates.lat, longitude: page.coordinates.lng } : undefined,
-        headline: page.section === 'articles' ? page.title : undefined,
+        geo: page.coordinates && ['Place', 'TouristAttraction', 'LodgingBusiness'].includes(schemaType) ? { '@type': 'GeoCoordinates', latitude: page.coordinates.lat, longitude: page.coordinates.lng } : undefined,
+        headline: isArticle ? page.title : undefined,
+        inLanguage: isArticle ? 'ru-RU' : undefined,
+        citation: isArticle && linkTarget(page.source) ? publicUrl(page.source) : undefined,
+        publisher: isArticle ? { '@type': 'Organization', name: 'Explore Shoria', url: publicUrl('/') } : undefined,
+        containedInPlace: location && ['TouristAttraction', 'LodgingBusiness'].includes(schemaType)
+          ? { '@type': 'Place', name: location.title, url: publicUrl(location.url) } : undefined,
         author: page.author ? { '@type': 'Person', name: page.author } : undefined,
-        dateModified: page.verifiedAt,
+        dateModified: isArticle ? page.updatedAt : undefined,
       }] : []),
     ],
   }

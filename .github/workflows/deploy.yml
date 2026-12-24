@@ -44,6 +44,9 @@ jobs:
           NEXT_PUBLIC_VK_URL: ${{ vars.VK_URL }}
         run: npm run build
 
+      - name: Check SEO export
+        run: node scripts/check-seo.mjs
+
       - name: Index content
         run: npm run index
 
