@@ -67,7 +67,7 @@ export default function Home() {
         const item = entries.find(entry => entry.section === 'places' && entry.slug === slug)
         if (!item) return null
         return <Link key={slug} href={`/destinations/${slug}/`} className={`destination tile-${index}`}>
-          {item.cover && <img src={asset(item.cover)} alt="" loading="lazy" />}
+          {item.cover && <img src={asset(item.cover)} alt={item.coverAlt ?? ''} loading="lazy" />}
           <div><h3>{item.title}</h3><p>{item.tagline ?? item.description}</p></div><span aria-hidden="true">↗</span>
         </Link>
       })}</div>

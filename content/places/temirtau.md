@@ -1,4 +1,6 @@
 ---
+cover: /images/attractions/ozero-bam.webp
+coverAlt: Озеро БАМ в окрестностях Темиртау
 title: Темиртау
 description: Посёлок в Таштагольском округе Горной Шории, рядом с которым находится озеро БАМ.
 coordinates: { lat: 53.13878, lng: 87.45809 }
