@@ -159,10 +159,6 @@ p { line-height: 1.6; }
 .saved-list { list-style: none; padding-left: 0; max-width: 720px; }
 .saved-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .map-compact { height: min(510px, 62vh); }
-.map-popup-card { width: 175px; color: var(--ink); }
-.map-popup-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; margin-bottom: 4px; }
-.map-popup-card a { font-weight: 700; }
-.map-popup-card p { margin-top: 4px; line-height: 1.35; }
 @media (max-width: 1150px) {
   .header-inner { flex-wrap: wrap; padding-block: 10px; }
   .header-inner .desktop-nav { order: 2; width: 100%; justify-content: space-between; }
@@ -198,3 +194,31 @@ p { line-height: 1.6; }
 .map-widget { display: block; width: 100%; }
 .map-point-link { padding: 0 3px; border: 0; background: transparent; color: var(--forest); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85em; }
 .map-point-link[aria-pressed="true"] { font-weight: 700; }
+
+.map-types { display: flex; gap: 8px; overflow-x: auto; padding: 6px; }
+.map-types button { flex: none; gap: 6px; min-height: 46px; padding: 6px 12px; border-radius: 24px; }
+.map-point-link { min-height: 44px; }
+body:has(.point-dialog[open]) { overflow: hidden; }
+.point-dialog {
+  width: min(440px, 94vw); max-width: 100%; max-height: 88vh; max-height: 88dvh;
+  border: none; padding: 0; border-radius: 22px; background: var(--white); color: var(--ink);
+  overscroll-behavior: contain; box-shadow: 0 16px 70px #11292144;
+}
+.point-dialog::backdrop { background: #0c211d88; }
+.point-close {
+  position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: none;
+  border-radius: 50%; background: white; color: var(--forest); font-size: 28px;
+  cursor: pointer; box-shadow: 0 2px 12px #0002;
+}
+.point-photo { width: 100%; height: min(25dvh, 220px); object-fit: cover; }
+.point-info { padding: 16px 20px; display: grid; gap: 10px; }
+.point-info h2 { font-size: 1.45rem; }
+.point-type { display: flex; align-items: center; gap: 6px; padding-right: 40px; font-size: .9rem; color: var(--muted); }
+.point-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--white); border-top: 1px solid var(--line); position: sticky; bottom: 0;
+}
+.point-actions a { flex: auto; justify-content: center; min-height: 48px; font-size: .94rem; padding: 10px; }
+@media (max-width: 640px) {
+  .point-dialog { margin: auto 0 0; width: 100%; border-radius: 22px 22px 0 0; }
+}

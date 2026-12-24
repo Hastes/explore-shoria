@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { markerIcon } from '../lib/map-icons'
 import { track } from '../lib/analytics'
 import { attractionCategories } from '../lib/navigation'
 import { asset, sections } from '../lib/site'
@@ -30,26 +31,41 @@ function loadYandex() {
   return apiRequest
 }
 
-function balloonContent({ title, url, image, description }) {
-  const card = document.createElement('div')
-  card.className = 'map-popup-card'
-  if (image) {
-    const photo = document.createElement('img')
-    photo.src = asset(image)
-    photo.alt = ''
-    card.append(photo)
-  }
-  const link = document.createElement('a')
-  link.href = asset(url)
-  link.textContent = title
-  card.append(link)
-  const detail = document.createElement('p')
-  detail.textContent = description
-  if (description) card.append(detail)
-  return card.outerHTML
+function categoryName(id) {
+  return attractionCategories[id]?.[1] ?? sections[id] ?? id
+}
+
+function PointDialog({ feature, dismiss }) {
+  const dialog = useRef(null)
+  const { title, description, image, category, url, demo } = feature.properties
+  const coordinates = feature.geometry.coordinates
+  useEffect(() => {
+    const element = dialog.current
+    element.showModal()
+    return () => element.close()
+  }, [])
+  return <dialog ref={dialog} className="point-dialog" aria-label={title}
+    onCancel={dismiss} onClick={event => { if (event.target === dialog.current) dismiss() }}>
+    <article>
+      <button className="point-close" type="button" aria-label="Закрыть" onClick={dismiss}>×</button>
+      {image && <img className="point-photo" src={asset(image)} alt="" />}
+      <div className="point-info">
+        <div className="point-type"><img src={markerIcon(category)} width="32" height="32" alt="" />
+          {categoryName(category)}{demo && ' · Пример'}</div>
+        <h2>{title}</h2>
+        {description && <p>{description}</p>}
+      </div>
+      <div className="point-actions">
+        <Link className="button" href={url}>Подробнее</Link>
+        {!demo && <a className="save-button" href={yandexMapUrl('/maps/', coordinates, 16, [coordinates])}
+          onClick={() => track('navigation_open', feature.properties)}>Яндекс Карты ↗</a>}
+      </div>
+    </article>
+  </dialog>
 }
 
 export function ShoriaMap({ features, compact = false }) {
+  const [detail, setDetail] = useState(null)
   const panel = useRef(null)
   const frame = useRef(null)
   const [engine, setEngine] = useState(null)
@@ -87,30 +103,38 @@ export function ShoriaMap({ features, compact = false }) {
     for (const feature of features) {
       const props = feature.properties
       if (category && props.category !== category) continue
-      const color = props.section === 'accommodation' ? 'blue' : props.section === 'places' ? 'orange' : 'darkGreen'
       const marker = new engine.ymaps.Placemark(feature.geometry.coordinates, {
-        hintContent: props.title, balloonContent: balloonContent(props),
-      }, { preset: `islands#${color}DotIcon` })
-      marker.events.add('click', () => track('marker_click', { url: props.url }))
+        hintContent: props.title,
+      }, {
+        iconLayout: 'default#image', iconImageHref: markerIcon(props.category),
+        iconImageSize: [44, 44], iconImageOffset: [-22, -22],
+        iconShape: { type: 'Circle', coordinates: [0, 0], radius: 22 },
+        openBalloonOnClick: false,
+      })
+      marker.events.add('click', () => {
+        setDetail(feature)
+        track('marker_click', props)
+      })
       collection.add(marker)
       if (props.url === point) selected = marker
     }
     engine.map.geoObjects.add(collection)
     if (selected) {
       engine.map.setCenter(selected.geometry.getCoordinates(), 13)
-      selected.balloon.open()
     }
     return () => engine.map.geoObjects.remove(collection)
   }, [category, engine, features, point])
 
   const frameClass = compact ? 'map-panel map-compact' : 'map-panel'
   return <>
-    <label className="field">Тип объекта
-      <select value={category} onChange={event => { setCategory(event.target.value); setPoint('') }}>
-        <option value="">Все точки</option>
-        {categories.map(id => <option value={id} key={id}>{attractionCategories[id]?.[1] ?? sections[id] ?? id}</option>)}
-      </select>
-    </label>
+    <div className="filter-chips map-types" role="group" aria-label="Тип объекта">
+      {['', ...categories].map(id => <button type="button" key={id} aria-pressed={category === id}
+        onClick={() => { setCategory(id); setPoint('') }}>
+        {id && <img src={markerIcon(id)} width="30" height="30" alt="" />}
+        {id ? categoryName(id) : 'Все точки'}
+      </button>)}
+    </div>
+    {detail && <PointDialog feature={detail} dismiss={() => setDetail(null)} />}
     <div ref={frame}>
     {apiKey && !failed
       ? <div ref={panel} className={frameClass} aria-label="Интерактивная карта региона" />
@@ -118,10 +142,12 @@ export function ShoriaMap({ features, compact = false }) {
     </div>
     <p className="collection-link"><a href={externalUrl}>Открыть в Яндекс Картах ↗</a></p>
     {compact ? <p className="collection-link"><Link href="/map/">Все места на карте →</Link></p> : <>
-      <ul className="map-list">{visible.map(({ properties }) =>
+      <ul className="map-list">{visible.map(feature => {
+        const { properties } = feature
+        return (
         <li key={properties.url}><Link href={properties.url}>{properties.title}</Link>{properties.demo && ' · Пример'}
           {' '}<button className="map-point-link" type="button" aria-pressed={point === properties.url}
-            onClick={() => { setPoint(properties.url); frame.current?.scrollIntoView({ block: 'center' }); track('marker_click', properties) }}>Показать на карте</button></li>)}</ul>
+            onClick={() => { setDetail(feature); setPoint(properties.url); frame.current?.scrollIntoView({ block: 'center' }); track('marker_click', properties) }}>Показать на карте</button></li>)})}</ul>
       <p><a href={asset('/places.geojson')}>Скачать точки в GeoJSON</a></p>
     </>}
   </>
