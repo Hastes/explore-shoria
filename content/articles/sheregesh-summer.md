@@ -30,3 +30,5 @@ tags: [Шерегеш, лето, прогулки]
 [Открыть карту Шории](/map/) · [Выходные из Новокузнецка](/articles/weekend-novokuznetsk/) · [Путеводитель по Горной Шории](/gornaya-shoriya/)
 
 О летних занятиях и экотропах также рассказывает [туристический портал Кузбасса](https://www.new.visit-kuzbass.ru/blog/letnij-otdyix-v-sheregeshe).
+
+Для отдельной прогулки в окрестностях посмотрите [скалы Верблюды](/attractions/verblyudy/) и [Поклонный крест на Кургане](/attractions/poklonny-krest/).
