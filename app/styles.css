@@ -228,5 +228,3 @@ body:has(.point-dialog[open]) { overflow: hidden; }
 .season-tag:hover { text-decoration: underline; }
 .tag-summer { color: #774408; background: #ffefbd; }
 .tag-winter { color: #174e78; background: #dcedff; }
-.tag-spring { color: #215530; background: #e2f1d8; }
-.tag-autumn { color: #803911; background: #ffe4d3; }

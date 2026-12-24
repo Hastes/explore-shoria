@@ -1,6 +1,6 @@
 'use client'
 
-import { SeasonLabel, SeasonTags } from './season-tags'
+import { SeasonLabel, SeasonTags, tagSeasons } from './season-tags'
 import Link from 'next/link'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { sections, asset } from '../lib/site'
@@ -131,14 +131,14 @@ export function TripPicker({ items, preview = false }) {
 
 export function SeasonalCatalog({ items, amenities = false }) {
   const [season, setSeason] = useState('')
-  const options = ['summer', 'winter', 'spring', 'autumn'].filter(id =>
+  const options = tagSeasons.filter(id =>
     items.some(item => item.seasons?.includes(id)))
   const [filters, setFilters] = useState([])
   const shown = items.filter(item => (!season || item.seasons?.includes(season)) && filters.every(value => item.features?.includes(value)))
   return <>
     <div className="filter-chips season-filter" role="group" aria-label="Сезон отдыха">
       {['', ...options].map(id => <button key={id} type="button" aria-pressed={season === id}
-        onClick={() => setSeason(id)}>{id ? <SeasonLabel season={id} /> : 'Все сезоны'}</button>)}
+        onClick={() => setSeason(id)}>{id ? <SeasonLabel season={id} /> : 'Все'}</button>)}
     </div>
     {amenities && <div className="chips filter-chips" role="group" aria-label="Удобства">
       {Object.entries(stayFilters).filter(([value]) => items.some(item => item.features?.includes(value))).map(([id, label]) =>
