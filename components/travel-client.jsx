@@ -8,7 +8,7 @@ import { stayFilters, tripFields } from '../lib/navigation'
 
 const empty = '[]'
 
-function useSaved(list) {
+export function useSaved(list) {
   const key = 'explore-shoria:' + list
   const getSnapshot = () => {
     try { return localStorage.getItem(key) ?? empty }
@@ -48,10 +48,11 @@ export function TrackedLink({ event, url, children, ...props }) {
   return <a {...props} onClick={() => track(event, { url })}>{children}</a>
 }
 
-export function SaveButton({ item, list = 'favorites', compact = false }) {
+export function SaveButton({ item, list = 'favorites', compact = false, onMap = false }) {
   const [items, toggle] = useSaved(list)
   const saved = items.some(entry => entry.url === item.url)
-  const label = list === 'trip' ? (saved ? 'В поездке' : 'В поездку') : (saved ? 'В избранном' : 'Сохранить')
+  const label = onMap ? (saved ? '♥ Убрать с моей карты' : '♡ Добавить на мою карту')
+    : list === 'trip' ? (saved ? 'В поездке' : 'В поездку') : (saved ? 'В избранном' : 'Сохранить')
   return <button type="button" className={compact ? 'save-button compact' : 'save-button'} aria-pressed={saved}
     aria-label={label + ' — ' + item.title} onClick={() => {
       if (toggle(item) && list === 'favorites') {

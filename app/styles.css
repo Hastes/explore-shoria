@@ -222,3 +222,5 @@ body:has(.point-dialog[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .point-dialog { margin: auto 0 0; width: 100%; border-radius: 22px 22px 0 0; }
 }
+.point-actions button { flex: 1 0 100%; justify-content: center; min-height: 48px; }
+.map-note { margin-bottom: 12px; color: var(--muted); }

@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { SaveButton, useSaved } from './travel-client'
 import { markerIcon } from '../lib/map-icons'
 import { track } from '../lib/analytics'
 import { attractionCategories } from '../lib/navigation'
@@ -56,6 +57,7 @@ function PointDialog({ feature, dismiss }) {
         {description && <p>{description}</p>}
       </div>
       <div className="point-actions">
+        {!demo && <SaveButton onMap item={{ title, url, section: feature.properties.section }} />}
         <Link className="button" href={url}>Подробнее</Link>
         {!demo && <a className="save-button" href={yandexMapUrl('/maps/', coordinates, 16, [coordinates])}
           onClick={() => track('navigation_open', feature.properties)}>Яндекс Карты ↗</a>}
@@ -72,7 +74,16 @@ export function ShoriaMap({ features, compact = false }) {
   const [failed, setFailed] = useState(false)
   const [category, setCategory] = useState('')
   const [point, setPoint] = useState('')
-  const visible = features.filter(feature => !category || feature.properties.category === category)
+  const [favorites] = useSaved('favorites')
+  const savedUrls = new Set(favorites.map(item => item.url))
+  const saved = features.filter(feature => savedUrls.has(feature.properties.url))
+  const mine = category === 'saved'
+  const visible = mine ? saved : features.filter(feature => !category || feature.properties.category === category)
+  const markerKey = JSON.stringify(visible.map(feature => feature.properties.url))
+  const markers = useMemo(() => {
+    const urls = new Set(JSON.parse(markerKey))
+    return features.filter(feature => urls.has(feature.properties.url))
+  }, [features, markerKey])
   const categories = [...new Set(features.map(feature => feature.properties.category))]
   const focus = visible.find(feature => feature.properties.url === point)
   const center = focus?.geometry.coordinates ?? regionCenter
@@ -100,9 +111,8 @@ export function ShoriaMap({ features, compact = false }) {
     if (!engine) return
     const collection = new engine.ymaps.GeoObjectCollection()
     let selected
-    for (const feature of features) {
+    for (const feature of markers) {
       const props = feature.properties
-      if (category && props.category !== category) continue
       const marker = new engine.ymaps.Placemark(feature.geometry.coordinates, {
         hintContent: props.title,
       }, {
@@ -121,19 +131,26 @@ export function ShoriaMap({ features, compact = false }) {
     engine.map.geoObjects.add(collection)
     if (selected) {
       engine.map.setCenter(selected.geometry.getCoordinates(), 13)
+    } else if (mine && markers.length === 1) {
+      engine.map.setCenter(markers[0].geometry.coordinates, 13)
+    } else if (markers.length) {
+      engine.map.setBounds(collection.getBounds(), { checkZoomRange: true, zoomMargin: 38 })
     }
     return () => engine.map.geoObjects.remove(collection)
-  }, [category, engine, features, point])
+  }, [engine, markers, mine, point])
 
   const frameClass = compact ? 'map-panel map-compact' : 'map-panel'
   return <>
     <div className="filter-chips map-types" role="group" aria-label="Тип объекта">
-      {['', ...categories].map(id => <button type="button" key={id} aria-pressed={category === id}
+      {['', 'saved', ...categories].map(id => <button type="button" key={id} aria-pressed={category === id}
         onClick={() => { setCategory(id); setPoint('') }}>
-        {id && <img src={markerIcon(id)} width="30" height="30" alt="" />}
-        {id ? categoryName(id) : 'Все точки'}
+        {id && id !== 'saved' && <img src={markerIcon(id)} width="30" height="30" alt="" />}
+        {id === 'saved' ? '♥ Мои места · ' + saved.length : id ? categoryName(id) : 'Все точки'}
       </button>)}
     </div>
+    {mine && <p className="map-note" role="status">{saved.length
+      ? 'На карте показаны места из избранного в этом браузере.'
+      : 'Пока нет сохранённых точек. Выберите «Все точки», откройте место и нажмите «Добавить на мою карту».'}</p>}
     {detail && <PointDialog feature={detail} dismiss={() => setDetail(null)} />}
     <div ref={frame}>
     {apiKey && !failed
