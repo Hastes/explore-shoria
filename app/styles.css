@@ -69,7 +69,7 @@ p { line-height: 1.6; }
 .page-heading .eyebrow { margin-bottom: 10px; font-size: .73rem; }
 .page > .chips { margin-bottom: 20px; }
 .breadcrumbs { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; color: var(--muted); }
-.detail-cover { border-radius: 9px; max-height: 440px; width: 100%; object-fit: cover; margin-bottom: 20px; }
+.detail-cover { border-radius: 9px; display: block; max-height: 65vh; width: auto; margin: 0 auto 20px; }
 .prose { max-width: 70ch; margin-top: 25px; line-height: 1.65; }
 .prose > * + * { margin-top: 1em; }
 .prose pre { padding: 12px; background: #e9eee4; overflow: auto; }

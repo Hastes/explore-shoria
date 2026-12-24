@@ -1,5 +1,7 @@
 ---
 title: Экомузей «Тазгол»
+cover: /images/attractions/tazgol.webp
+coverAlt: Экомузей «Тазгол»
 description: Музей под открытым небом о культуре и быте шорцев в посёлке Усть-Анзас.
 type: museum
 location: ust-anzas

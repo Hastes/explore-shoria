@@ -1,5 +1,7 @@
 ---
 title: Скульптура «Золотая Шория»
+cover: /images/attractions/zolotaya-shoriya.webp
+coverAlt: Скульптура «Золотая Шория»
 description: Бронзовая скульптура Даши Намдакова на берегу Кондомы в Таштаголе.
 type: monument
 location: tashtagol

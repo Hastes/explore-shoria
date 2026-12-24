@@ -1,5 +1,7 @@
 ---
 title: Водопад Сага
+cover: /images/attractions/vodopad-saga.webp
+coverAlt: Водопад Сага
 description: Каскадный водопад на ручье Шолбычак в Шорском национальном парке.
 type: waterfall
 coordinates: { lat: 52.986667, lng: 88.371111 }

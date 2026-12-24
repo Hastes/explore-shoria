@@ -1,5 +1,10 @@
 ---
 title: Эко-отель «Кусто»
+cover: /images/kusto/cover.webp
+coverAlt: Эко-отель «Кусто»
+gallery:
+  - src: /images/kusto/gallery.webp
+    alt: Эко-отель «Кусто» в Сухаринке
 description: Домики с террасами на берегу озера Темир в посёлке Сухаринка рядом с Темиртау.
 location: temirtau
 coordinates: { lat: 53.12062, lng: 87.35225 }

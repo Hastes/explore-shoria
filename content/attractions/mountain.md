@@ -1,6 +1,8 @@
 ---
 title: Гора Зелёная
 slug: zelenaya
+cover: /images/attractions/zelenaya.webp
+coverAlt: Гора Зелёная
 description: Горнолыжные склоны возле Шерегеша.
 type: mountain
 location: sheregesh

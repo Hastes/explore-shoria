@@ -1,5 +1,7 @@
 ---
 title: Скалы Верблюды
+cover: /images/attractions/verblyudy.webp
+coverAlt: Скалы Верблюды
 description: Группа скал-останцев на склоне горы Курган возле Шерегеша.
 type: rock
 location: sheregesh

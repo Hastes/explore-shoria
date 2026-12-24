@@ -1,5 +1,7 @@
 ---
 title: Озеро БАМ у Темиртау
+cover: /images/attractions/ozero-bam.webp
+coverAlt: Озеро БАМ у Темиртау
 description: Искусственный водоём примерно в трёх километрах к северо-востоку от Темиртау в Таштагольском округе Кузбасса.
 type: lake
 location: temirtau
