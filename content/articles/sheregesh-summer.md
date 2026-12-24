@@ -32,3 +32,5 @@ tags: [Шерегеш, лето, прогулки]
 О летних занятиях и экотропах также рассказывает [туристический портал Кузбасса](https://www.new.visit-kuzbass.ru/blog/letnij-otdyix-v-sheregeshe).
 
 Для отдельной прогулки в окрестностях посмотрите [скалы Верблюды](/attractions/verblyudy/) и [Поклонный крест на Кургане](/attractions/poklonny-krest/).
+
+[Официальная схема экотроп и длины участков](/routes/eko-tropy-sheregesha/).

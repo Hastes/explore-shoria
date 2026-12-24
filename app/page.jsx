@@ -24,7 +24,8 @@ function SectionHeading({ title, href, label }) {
 export default function Home() {
   const telegram = linkTarget(process.env.NEXT_PUBLIC_TELEGRAM_URL)
   const vk = linkTarget(process.env.NEXT_PUBLIC_VK_URL)
-  const routes = entries.filter(item => item.section === 'routes' && !item.demo)
+  const featuredRoutes = ['weekend-trip', 'eko-tropy-sheregesha', 'vyhodnye-v-telbese', 'kondoma-mundybash-kuzedeevo']
+  const routes = featuredRoutes.flatMap(slug => entries.filter(item => item.section === 'routes' && item.slug === slug && !item.demo))
   const activities = entries.filter(item => item.section === 'activities' && !item.demo)
   const stays = entries.filter(item => item.section === 'accommodation' && !item.demo)
   const discover = entries.filter(item => ['tazgol', 'vodopad-saga', 'ozero-bam'].includes(item.slug))
@@ -76,7 +77,7 @@ export default function Home() {
       <SectionHeading title="Готовые путешествия" href="/routes/" label="Все маршруты" />
       <div className="route-strip">{routes.map(item => <article className="route-tile" key={item.url}>
         <SaveButton item={{ url: item.url, title: item.title, section: item.section }} compact />
-        <p className="eyebrow">{item.travelDays ? `${item.travelDays} дня · ${item.transportLabel}` : 'Водный маршрут'}</p>
+        <p className="eyebrow">{item.travelDays ? `${item.travelDays} дня · ${item.transportLabel}` : item.transportLabel ?? 'Маршрут'}</p>
         <h3><Link href={item.url}>{item.title}</Link></h3>
         <p>{item.description}</p>
         {!!item.stops?.length && <p className="distance">Остановок: {item.stops.length}</p>}

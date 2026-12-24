@@ -80,8 +80,6 @@ p { line-height: 1.6; }
 .field input, .field select { font: inherit; color: inherit; padding: 10px; border: 1px solid #9cac9d; border-radius: 6px; background: var(--white); }
 .map-panel { height: min(570px, 62vh); min-height: 300px; border: 1px solid var(--line); border-radius: 8px; background: #e0e9df; }
 .map-panel[hidden] { display: none; }
-.map-pin { padding: 0; border: 2px solid white; background: #27563e; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; box-shadow: 0 2px 6px #0005; }
-.demo-pin { background: #965b15; }
 .map-list { line-height: 1.7; padding-left: 1.4rem; }
 .search-results { list-style: none; padding: 0; max-width: 65ch; }
 .search-results li { padding: 13px 0; border-bottom: 1px solid var(--line); }
@@ -161,10 +159,6 @@ p { line-height: 1.6; }
 .saved-list { list-style: none; padding-left: 0; max-width: 720px; }
 .saved-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .map-compact { height: min(510px, 62vh); }
-.map-pin { width: 30px; height: 30px; color: white; font-size: 13px; }
-.map-pin[data-kind="accommodation"] { background: #244e67; }
-.map-pin[data-kind="places"] { background: #a45b35; }
-.map-pin.demo-pin { background: #965b15; }
 .map-popup-card { width: 175px; color: var(--ink); }
 .map-popup-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; margin-bottom: 4px; }
 .map-popup-card a { font-weight: 700; }
@@ -200,3 +194,7 @@ p { line-height: 1.6; }
 .activity-group { background: var(--sage); padding: 18px; border-radius: 12px; }
 .activity-group h3 { font: 1.65rem Georgia, serif; margin-bottom: 12px; }
 .activity-group .chips a { background: var(--white); }
+
+.map-widget { display: block; width: 100%; }
+.map-point-link { padding: 0 3px; border: 0; background: transparent; color: var(--forest); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85em; }
+.map-point-link[aria-pressed="true"] { font-weight: 700; }

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Cards, Collection } from '../../components/cards'
 import { Markdown } from '../../components/markdown'
+import { TrailMap } from '../../components/trail-map'
 import { ShoriaMap } from '../../components/shoria-map'
 import { attractionTypes, entries, geojson, nearby, typeLabels } from '../../lib/catalog'
 import { asset, difficulties, linkTarget, publicUrl, seasons, sections } from '../../lib/site'
@@ -61,6 +62,10 @@ export default function CatalogPage({ params }) {
     {page.explore && <nav className="chips topic-links" aria-label="Каталог">
       <Link href="/destinations/">Направления</Link><Link href="/map/">Все точки на карте</Link>
       {[...listings].filter(([url]) => url.startsWith('/places/')).map(([url, group]) => <Link key={url} href={url}>{group.title}</Link>)}
+    </nav>}
+    {params.parts[0] === 'routes' && <nav className="chips topic-links" aria-label="Виды маршрутов">
+      <Link href="/routes/">Все маршруты</Link>
+      {[...listings].filter(([url]) => url.startsWith('/routes/')).map(([url, group]) => <Link key={url} href={url}>{group.title}</Link>)}
     </nav>}
     {page.typeNav && <nav className="chips" aria-label="Тип достопримечательности">
       <Link href="/attractions/">Все</Link>
@@ -139,6 +144,7 @@ export default function CatalogPage({ params }) {
       <p className="source"><Link href="/contacts/">Сообщить об изменениях</Link></p>
       {linkTarget(page.source) && <p className="source"><a href={linkTarget(page.source)}>Справочный источник</a></p>}
     </article>
+    {page.trailMap === true && <TrailMap />}
     {page.showMap === true && <section className="collection" aria-labelledby="guide-map-heading">
       <div className="section-heading"><h2 id="guide-map-heading">Горная Шория на карте</h2></div>
       <ShoriaMap features={geojson.features} />

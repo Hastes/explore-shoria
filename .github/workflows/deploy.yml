@@ -38,6 +38,7 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          NEXT_PUBLIC_YANDEX_MAPS_KEY: ${{ vars.YANDEX_MAPS_KEY }}
           NEXT_PUBLIC_METRIKA_ID: ${{ vars.METRIKA_ID }}
           NEXT_PUBLIC_TELEGRAM_URL: ${{ vars.TELEGRAM_URL }}
           NEXT_PUBLIC_VK_URL: ${{ vars.VK_URL }}
