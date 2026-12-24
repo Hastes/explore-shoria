@@ -186,10 +186,6 @@ p { line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
-.activity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; }
-.activity-group { background: var(--sage); padding: 18px; border-radius: 12px; }
-.activity-group h3 { font: 1.65rem Georgia, serif; margin-bottom: 12px; }
-.activity-group .chips a { background: var(--white); }
 
 .map-widget { display: block; width: 100%; }
 .map-point-link { padding: 0 3px; border: 0; background: transparent; color: var(--forest); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85em; }
@@ -224,3 +220,13 @@ body:has(.point-dialog[open]) { overflow: hidden; }
 }
 .point-actions button { flex: 1 0 100%; justify-content: center; min-height: 48px; }
 .map-note { margin-bottom: 12px; color: var(--muted); }
+
+.season-filter, .season-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.season-filter button { min-height: 44px; padding: 8px 13px; gap: 6px; border-radius: 24px; }
+.season-tags { margin: 12px 0; gap: 6px; }
+.season-tag { border-radius: 16px; padding: 5px 10px; font-size: .86rem; font-weight: 650; text-decoration: none; }
+.season-tag:hover { text-decoration: underline; }
+.tag-summer { color: #774408; background: #ffefbd; }
+.tag-winter { color: #174e78; background: #dcedff; }
+.tag-spring { color: #215530; background: #e2f1d8; }
+.tag-autumn { color: #803911; background: #ffe4d3; }

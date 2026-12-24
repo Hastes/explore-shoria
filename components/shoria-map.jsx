@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SaveButton, useSaved } from './travel-client'
+import { SeasonTags } from './season-tags'
 import { markerIcon } from '../lib/map-icons'
 import { track } from '../lib/analytics'
 import { attractionCategories } from '../lib/navigation'
@@ -54,6 +55,7 @@ function PointDialog({ feature, dismiss }) {
         <div className="point-type"><img src={markerIcon(category)} width="32" height="32" alt="" />
           {categoryName(category)}{demo && ' · Пример'}</div>
         <h2>{title}</h2>
+        <SeasonTags item={feature.properties} />
         {description && <p>{description}</p>}
       </div>
       <div className="point-actions">

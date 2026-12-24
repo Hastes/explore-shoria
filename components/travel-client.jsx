@@ -1,5 +1,6 @@
 'use client'
 
+import { SeasonLabel, SeasonTags } from './season-tags'
 import Link from 'next/link'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { sections, asset } from '../lib/site'
@@ -88,10 +89,10 @@ export function SavedList({ list }) {
 
 function ResultCards({ items }) {
   return <div className="cards">{items.map(item => <article className="card visual-card" key={item.url}>
-    {item.image && <img className="card-cover" src={asset(item.image)} alt="" loading="lazy" />}
+    {item.image && <img className="card-cover" src={asset(item.image)} alt={item.imageAlt ?? ''} loading="lazy" />}
     <div className="card-body">
       <p className="eyebrow">{sections[item.section]}</p>
-      <h3><Link href={item.url}>{item.title}</Link></h3><p>{item.description}</p>
+      <h3><Link href={item.url}>{item.title}</Link></h3><SeasonTags item={item} /><p>{item.description}</p>
       <div className="actions"><SaveButton item={{ url: item.url, title: item.title, section: item.section }} list="trip" /></div>
     </div>
   </article>)}</div>
@@ -128,15 +129,23 @@ export function TripPicker({ items, preview = false }) {
   </>
 }
 
-export function StayPicker({ items }) {
+export function SeasonalCatalog({ items, amenities = false }) {
+  const [season, setSeason] = useState('')
+  const options = ['summer', 'winter', 'spring', 'autumn'].filter(id =>
+    items.some(item => item.seasons?.includes(id)))
   const [filters, setFilters] = useState([])
-  const shown = items.filter(item => filters.every(value => item.features?.includes(value)))
+  const shown = items.filter(item => (!season || item.seasons?.includes(season)) && filters.every(value => item.features?.includes(value)))
   return <>
-    <div className="chips filter-chips" aria-label="Удобства">
+    <div className="filter-chips season-filter" role="group" aria-label="Сезон отдыха">
+      {['', ...options].map(id => <button key={id} type="button" aria-pressed={season === id}
+        onClick={() => setSeason(id)}>{id ? <SeasonLabel season={id} /> : 'Все сезоны'}</button>)}
+    </div>
+    {amenities && <div className="chips filter-chips" role="group" aria-label="Удобства">
       {Object.entries(stayFilters).filter(([value]) => items.some(item => item.features?.includes(value))).map(([id, label]) =>
         <button key={id} type="button" aria-pressed={filters.includes(id)}
           onClick={() => setFilters(filters.includes(id) ? filters.filter(value => value !== id) : [...filters, id])}>{label}</button>)}
-    </div>
-    {shown.length ? <ResultCards items={shown} /> : <p role="status">Нет вариантов со всеми выбранными удобствами.</p>}
+    </div>}
+    {shown.length ? <ResultCards items={shown} /> : <p role="status">По выбранным условиям ничего нет.{' '}
+      <button className="save-button" onClick={() => { setFilters([]); setSeason('') }}>Сбросить фильтры</button></p>}
   </>
 }

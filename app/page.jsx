@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { Collection } from '../components/cards'
 import { ShoriaMap } from '../components/shoria-map'
-import { SaveButton, TripPicker } from '../components/travel-client'
+import { SaveButton, SeasonalCatalog, TripPicker } from '../components/travel-client'
 import { entries, geojson } from '../lib/catalog'
 import { scenarioLinks } from '../lib/navigation'
 import { asset, linkTarget, publicUrl, seasons } from '../lib/site'
-import { tripEntries } from '../lib/trips'
+import { entrySummary, tripEntries } from '../lib/trips'
 
 export const metadata = { alternates: { canonical: publicUrl('/') } }
 
@@ -86,17 +86,13 @@ export default function Home() {
 
     <section className="home-section">
       <SectionHeading title="Чем заняться" href="/activities/" label="Все активности" />
-      <div className="activity-grid">{[
-        ['Летом', item => item.seasons?.includes('summer') && !item.seasons?.includes('winter')],
-        ['Зимой', item => item.seasons?.includes('winter') && !item.seasons?.includes('summer')],
-        ['Круглый год', item => item.seasons?.length === 4],
-      ].map(([label, matches]) => <div key={label} className="activity-group">
-        <h3>{label}</h3>
-        <div className="chips">{activities.filter(matches).map(item => <Link key={item.url} href={item.url}>{item.title}</Link>)}</div>
-      </div>)}</div>
+      <SeasonalCatalog items={activities.map(entrySummary)} />
     </section>
     <Collection title="За пределами туристических маршрутов" href="/explore/" items={discover} />
-    <Collection title="Где остановиться" href="/stay/" items={stays} />
+    <section className="home-section">
+      <SectionHeading title="Где остановиться" href="/stay/" label="Все варианты" />
+      <SeasonalCatalog items={stays.map(entrySummary)} />
+    </section>
 
     <section className="home-section">
       <SectionHeading title="Шория в разные времена года" />

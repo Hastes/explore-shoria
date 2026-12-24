@@ -1,3 +1,4 @@
+import { SeasonTags } from './season-tags'
 import Link from 'next/link'
 import { asset, sections } from '../lib/site'
 
@@ -11,6 +12,7 @@ export function Cards({ items }) {
       <div className="card-body">
         <p className="eyebrow">{sections[item.section]}{item.demo && ' · Пример'}</p>
         <h3><Link href={item.url}>{item.title}</Link></h3>
+        <SeasonTags item={item} />
         <p>{item.description}</p>
         {item.km !== undefined && <p className="distance">{new Intl.NumberFormat('ru', { maximumFractionDigits: 1 }).format(item.km)} км по прямой</p>}
       </div>

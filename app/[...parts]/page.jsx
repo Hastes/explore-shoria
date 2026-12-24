@@ -1,3 +1,5 @@
+import { entrySummary } from '../../lib/trips'
+import { SeasonTags } from '../../components/season-tags'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Cards, Collection } from '../../components/cards'
@@ -8,7 +10,7 @@ import { attractionTypes, entries, geojson, nearby, typeLabels } from '../../lib
 import { asset, difficulties, linkTarget, publicUrl, seasons, sections } from '../../lib/site'
 
 import { aliases, listings } from '../../lib/listings'
-import { SaveButton, ShareButton, TrackedLink, ViewEvent } from '../../components/travel-client'
+import { SeasonalCatalog, SaveButton, ShareButton, TrackedLink, ViewEvent } from '../../components/travel-client'
 
 const detailSections = { places: '/destinations/', attractions: '/explore/', accommodation: '/stay/', articles: '/journal/' }
 
@@ -71,7 +73,11 @@ export default function CatalogPage({ params }) {
       <Link href="/attractions/">Все</Link>
       {attractionTypes.map(type => <Link key={type} href={`/attractions/type/${type}/`}>{typeLabels[type] ?? type}</Link>)}
     </nav>}
-    <Cards items={page.items} />
+    {['activities', 'accommodation', 'stay'].includes(params.parts[0])
+      ? <SeasonalCatalog key={params.parts.join('/')} items={page.items.filter(item => !item.demo).map(entrySummary)}
+          amenities={params.parts[0] !== 'activities'} />
+      : <Cards items={page.items} />}
+    {params.parts[0] === 'activities' && <TrailMap />}
   </section>
 
   const location = entries.find(item => item.section === 'places' && item.slug === page.location)
@@ -123,8 +129,9 @@ export default function CatalogPage({ params }) {
         <h1 data-pagefind-meta="title">{page.title}</h1><p>{page.description}</p>
       </header>
       {page.cover && <img className="detail-cover" src={asset(page.cover)} alt={page.coverAlt ?? ''} />}
+      <SeasonTags item={page} />
       <div className="chips">
-        {page.seasons?.map(season => <Link href={`/seasons/${season}/`} key={season}>{seasons[season]}</Link>)}
+        {!['activities', 'accommodation'].includes(page.section) && page.seasons?.map(season => <Link href={`/seasons/${season}/`} key={season}>{seasons[season]}</Link>)}
         {page.difficulty && <span>{difficulties[page.difficulty] ?? page.difficulty}</span>}
         {page.duration != null && <span>{page.duration} мин</span>}
         {page.distance != null && <span>{page.distance} км</span>}
