@@ -7,6 +7,9 @@ seasons: [spring, summer, autumn, winter]
 tags: [глэмпинг, домики, дайвинг]
 booking: https://kusto42.ru/
 source: https://kusto42.ru/kontakty
+travel: { time: [weekend, 3-5, week], party: [couple, family, group], interest: [water, adventure, nature] }
+features: [couple, family, sauna]
+stayType: glamping
 ---
 
 ## Где находится

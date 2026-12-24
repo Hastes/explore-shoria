@@ -1,36 +1,51 @@
 import Link from 'next/link'
 import Script from 'next/script'
+import { MobileNavigation } from '../components/navigation'
+import { navigation } from '../lib/navigation'
+import { origin, publicUrl } from '../lib/site'
+import { metrikaId } from '../lib/analytics'
 import './styles.css'
 
 export const metadata = {
+  metadataBase: new URL(origin),
   title: { default: 'Explore Shoria — путеводитель по Горной Шории', template: '%s — Explore Shoria' },
   description: 'Места, маршруты и идеи для путешествий по Горной Шории.',
+  openGraph: { siteName: 'Explore Shoria', locale: 'ru_RU', images: [publicUrl('/images/shoria.webp')] },
 }
 
 export default function Layout({ children }) {
-  const counter = process.env.NEXT_PUBLIC_METRIKA_ID
+  const counter = metrikaId
   return <html lang="ru"><body>
     <header className="site-header"><div className="shell header-inner">
       <Link href="/" className="brand"><span className="brand-icon" aria-hidden="true">▲</span>Explore Shoria</Link>
-      <nav aria-label="Основная навигация">
-        <Link href="/places/">Места</Link><Link href="/routes/">Маршруты</Link>
-        <Link href="/map/">Карта</Link><Link href="/search/">Поиск</Link>
+      <nav className="desktop-nav" aria-label="Основная навигация">
+        {navigation.map(([href, title]) => <Link href={href} key={href}>{title}</Link>)}
       </nav>
+      <div className="header-actions">
+        <Link href="/search/" aria-label="Поиск" title="Поиск">⌕</Link>
+        <Link href="/favorites/" aria-label="Избранное" title="Избранное">♡</Link>
+        <Link className="button header-plan" href="/trip-planner/">Спланировать поездку</Link>
+      </div>
     </div></header>
     <main className="shell">{children}</main>
     <footer className="site-footer"><div className="shell footer-inner">
       <Link href="/" className="brand">Explore Shoria</Link>
-      <nav aria-label="Разделы путеводителя"><Link href="/attractions/">Достопримечательности</Link>
-        <Link href="/activities/">Занятия</Link><Link href="/accommodation/">Жильё</Link><Link href="/articles/">Статьи</Link>
-      </nav>
+      <nav aria-label="О проекте"><Link href="/about/">О проекте</Link><Link href="/contacts/">Контакты</Link><Link href="/map/">Карта региона</Link></nav>
     </div></footer>
-    {/^[1-9]\d*$/.test(counter ?? '') && <>
-      <Script src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" />
+    <MobileNavigation />
+    {counter > 0 && <>
+      <Script src={`https://mc.yandex.ru/metrika/tag.js?id=${counter}`} strategy="afterInteractive" />
       <Script id="metrika" strategy="afterInteractive">{`
-        window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments) };
+        window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
         window.ym.l = Date.now();
-        window.ym(${counter}, 'init', { trackLinks: true });
+        window.dataLayer = window.dataLayer || [];
+        window.ym(${counter}, 'init', {
+          ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer",
+          referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true
+        });
+        window.dispatchEvent(new Event('shoria:metrika'));
       `}</Script>
+      <noscript><img src={`https://mc.yandex.ru/watch/${counter}`} className="metrika-pixel" alt="" /></noscript>
     </>}
   </body></html>
 }

@@ -8,6 +8,10 @@ gallery:
   - src: /images/griby/barrel-sauna.webp
     alt: Деревянная баня-бочка на базе «Грибы»
 tags: [Тельбес, домики, семейный отдых]
+location: telbes
+travel: { time: [weekend, 3-5, week], party: [couple, family, group], interest: [nature, quiet, water, active] }
+features: [river, couple, family, sauna]
+stayType: cabins
 ---
 
 База отдыха «Грибы» находится в посёлке Тельбес, **ул. Кирова, 7**, рядом с лесом и рекой. [Открыть в Яндекс Картах](https://yandex.ru/maps/org/griby/144339952315/)

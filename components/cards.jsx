@@ -5,7 +5,9 @@ export function Cards({ items }) {
   if (!items.length) return <p className="muted">Материалы скоро появятся.</p>
   return <div className="cards">{items.map(item => (
     <article className="card" key={item.url}>
-      {item.cover && <img className="card-cover" src={asset(item.cover)} alt="" loading="lazy" />}
+      {(item.cover || item.gallery?.[0]) && <img className="card-cover"
+        src={asset(item.cover ?? (typeof item.gallery[0] === 'string' ? item.gallery[0] : item.gallery[0].src))}
+        alt={item.cover ? item.coverAlt ?? '' : item.gallery[0].alt ?? ''} loading="lazy" />}
       <div className="card-body">
         <p className="eyebrow">{sections[item.section]}{item.demo && ' · Пример'}</p>
         <h3><Link href={item.url}>{item.title}</Link></h3>

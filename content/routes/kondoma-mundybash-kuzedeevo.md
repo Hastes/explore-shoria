@@ -5,6 +5,7 @@ location: mundybash
 seasons: [summer]
 tags: [Кондома, сплав, сапборд]
 source: https://www.youtube.com/watch?v=tgp1ezfekms
+travel: { time: [day, weekend], party: [group], interest: [nature, water, adventure, active] }
 ---
 
 ## Мундыбаш — Кузедеево

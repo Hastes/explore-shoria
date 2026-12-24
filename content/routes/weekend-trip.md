@@ -2,6 +2,11 @@
 title: Выходные в Шории
 description: Идея поездки на два дня с остановками в Мундыбаше, Таштаголе и Шерегеше.
 seasons: [summer, autumn]
+travel: { time: [weekend, 3-5, week], party: [couple, family, group], interest: [nature, quiet, history], origin: [novokuznetsk], transport: [car] }
+travelDays: 2
+transportLabel: Автомобиль
+stops: [Мундыбаш, Таштагол, Шерегеш]
+routeTypes: [road-trips, weekend, family]
 ---
 
 ## Первый день

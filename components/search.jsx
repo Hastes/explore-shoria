@@ -22,6 +22,7 @@ export function Search({ documents }) {
   const results = indexed?.term === term ? indexed.items : fallback
 
   useEffect(() => {
+    setQuery(new URLSearchParams(location.search).get('q') ?? '')
     const path = asset('/pagefind/pagefind.js')
     import(/* webpackIgnore: true */ path).then(module => {
       module.options({ baseUrl: base + '/' })
